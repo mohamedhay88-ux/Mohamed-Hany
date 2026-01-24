@@ -45,11 +45,35 @@ import { RouterLink, Router } from '@angular/router';
                           <span class="text-4xl">🕌</span>
                       </div>
 
-                      <p class="text-xs text-gray-400 mb-6">الآذان بصوت الشيخ محمد رفعت</p>
+                      <p class="text-xs text-gray-400 mb-6">الآذان بصوت الشيخ مصطفى إسماعيل</p>
                       
                       <button (click)="service.stopAzan()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 rounded-xl transition-all shadow-lg">
                           إيقاف الآذان
                       </button>
+                  </div>
+              </div>
+          </div>
+      }
+      
+      <!-- 99 Names Modal (Professional Design) -->
+      @if (showNamesModal()) {
+          <div class="fixed inset-0 z-[80] bg-black/95 backdrop-blur-xl flex flex-col animate-fade-in">
+              <!-- Modal Header -->
+              <div class="p-6 border-b border-amber-900/30 flex items-center justify-between sticky top-0 bg-black/90 z-20">
+                  <h3 class="text-2xl font-kufi text-amber-400">أسماء الله الحسنى</h3>
+                  <button (click)="showNamesModal.set(false)" class="w-10 h-10 rounded-full bg-neutral-800 text-white hover:bg-neutral-700 transition-colors">✕</button>
+              </div>
+              
+              <!-- Modal Grid Content -->
+              <div class="flex-1 overflow-y-auto p-4 custom-scrollbar">
+                  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 pb-20">
+                      @for (name of service.namesOfAllah; track name.name) {
+                          <div class="bg-neutral-900/50 border border-white/5 p-4 rounded-2xl hover:border-amber-500/50 hover:bg-amber-900/10 transition-all group relative overflow-hidden text-center cursor-default">
+                              <div class="absolute top-2 right-2 text-amber-500/10 group-hover:text-amber-500/20 text-4xl font-amiri select-none">ﷻ</div>
+                              <h4 class="text-2xl font-amiri text-amber-100 group-hover:text-amber-400 transition-colors mb-2">{{ name.name }}</h4>
+                              <p class="text-xs text-gray-400 leading-relaxed">{{ name.meaning }}</p>
+                          </div>
+                      }
                   </div>
               </div>
           </div>
@@ -161,20 +185,23 @@ import { RouterLink, Router } from '@angular/router';
       <div class="px-6 space-y-6">
         
         <!-- Quick Tools Grid -->
-        <div class="grid grid-cols-2 gap-3">
-             <div (click)="goToSebha()" class="bg-neutral-900 border border-white/5 rounded-2xl p-4 flex items-center gap-4 cursor-pointer hover:border-amber-500/50 transition-all">
-                 <div class="text-2xl">📿</div>
-                 <div>
-                     <h3 class="font-bold text-amber-100 text-sm">السبحة</h3>
-                     <p class="text-[10px] text-gray-500">عداد أذكار</p>
-                 </div>
+        <div class="grid grid-cols-3 gap-3">
+             <div (click)="goToSebha()" class="col-span-1 bg-neutral-900 border border-white/5 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-amber-500/50 transition-all text-center h-28">
+                 <div class="text-3xl mb-1">📿</div>
+                 <h3 class="font-bold text-amber-100 text-xs">السبحة</h3>
              </div>
-             <div (click)="goToLearning()" class="bg-neutral-900 border border-white/5 rounded-2xl p-4 flex items-center gap-4 cursor-pointer hover:border-amber-500/50 transition-all">
-                 <div class="text-2xl">🕌</div>
-                 <div>
-                     <h3 class="font-bold text-amber-100 text-sm">التعليم</h3>
-                     <p class="text-[10px] text-gray-500">صلاة ووضوء</p>
-                 </div>
+             
+             <!-- Professional 99 Names Button -->
+             <div (click)="showNamesModal.set(true)" class="col-span-1 bg-gradient-to-br from-neutral-800 to-neutral-900 border border-amber-500/40 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:scale-105 transition-all shadow-[0_0_15px_rgba(245,158,11,0.1)] h-28 relative group overflow-hidden">
+                 <div class="absolute inset-0 bg-gradient-to-t from-amber-900/20 to-transparent opacity-50"></div>
+                 <div class="text-3xl mb-1 group-hover:animate-pulse text-amber-400">﷽</div>
+                 <h3 class="font-bold text-amber-100 text-xs z-10">أسماء الله</h3>
+                 <span class="text-[9px] text-amber-500/80 z-10">99 اسم</span>
+             </div>
+
+             <div (click)="goToLearning()" class="col-span-1 bg-neutral-900 border border-white/5 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-amber-500/50 transition-all text-center h-28">
+                 <div class="text-3xl mb-1">🕌</div>
+                 <h3 class="font-bold text-amber-100 text-xs">التعليم</h3>
              </div>
         </div>
 
@@ -233,7 +260,7 @@ import { RouterLink, Router } from '@angular/router';
             }
         </div>
         
-        <!-- Names of Allah (Enhanced) -->
+        <!-- Single Name of Allah Card (Random Rotator) -->
         <div class="bg-gradient-to-br from-neutral-800 to-neutral-900 border border-amber-500/20 rounded-2xl p-6 text-center shadow-lg relative overflow-hidden group">
            <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl font-kufi">الله</div>
            <h3 class="text-4xl font-amiri text-amber-400 mb-2 drop-shadow group-hover:scale-105 transition-transform">{{ currentNameOfAllah().name }}</h3>
@@ -312,6 +339,9 @@ export class HomeComponent implements OnInit, OnDestroy {
   verseOfTheDay = signal({ text: 'وَاصْبِرْ لِحُكْمِ رَبِّكَ فَإِنَّكَ بِأَعْيُنِنَا', source: 'الطور: 48' });
   currentNameIndex = 0;
   currentNameOfAllah = computed(() => this.service.namesOfAllah[this.currentNameIndex]);
+  
+  // UI State for 99 Names
+  showNamesModal = signal(false);
 
   // Reminder Logic
   isRemindersEnabled = signal<boolean>(false);
@@ -340,6 +370,11 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     const storedAzan = localStorage.getItem('isAzanEnabled');
     if (storedAzan === 'true') this.isAzanEnabled.set(true);
+
+    // Initial permission check for background support
+    if ('Notification' in window && Notification.permission === 'granted') {
+       // Good, notifications work for background trigger
+    }
   }
 
   ngOnDestroy() {
@@ -380,6 +415,11 @@ export class HomeComponent implements OnInit, OnDestroy {
       if (this.isAzanEnabled()) {
           // IMPORTANT: Unlock the audio element for future autoplay
           this.service.prepareAzan();
+          
+          // Request notification permission if not already granted (Critical for background wake-up)
+          if ('Notification' in window && Notification.permission !== 'granted') {
+              Notification.requestPermission();
+          }
       }
   }
   
@@ -404,7 +444,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.timer = setInterval(() => {
       this.now.set(new Date()); 
       this.updateTick();
-    }, 1000);
+    }, 1000); // Check every second
   }
 
   updateTick() {
@@ -424,9 +464,28 @@ export class HomeComponent implements OnInit, OnDestroy {
     if (this.isAzanEnabled()) {
         const activePrayer = prayersWithDate.find(p => p.minutes === currentTimeMinutes);
         if (activePrayer && this.lastAzanPrayerProcessed !== activePrayer.name) {
-             this.lastAzanPrayerName.set(activePrayer.name); // Set UI name
-             this.service.playAzan();
+             
              this.lastAzanPrayerProcessed = activePrayer.name;
+             this.lastAzanPrayerName.set(activePrayer.name); // Set UI name
+             
+             // 1. Try to play audio immediately (works if app is open/focused)
+             this.service.playAzan();
+
+             // 2. Trigger BACKGROUND Notification
+             // If the app is hidden or minimized, this notification will appear.
+             // Clicking it usually focuses the app, which might help the audio playback if it was throttled.
+             if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+                 const notif = new Notification(`حان الآن موعد صلاة ${activePrayer.name}`, {
+                     body: 'اضغط لفتح التطبيق وسماع الأذان',
+                     icon: 'https://cdn-icons-png.flaticon.com/512/2883/2883236.png',
+                     tag: 'azan-trigger',
+                     requireInteraction: true // Keep it on screen
+                 });
+                 notif.onclick = () => {
+                     window.focus();
+                     notif.close();
+                 };
+             }
         }
     }
     // ---------------------
@@ -471,7 +530,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.reminderPrayerName.set(prayerName);
       this.showReminderToast.set(true);
       
-      // Browser Notification
+      // Browser Notification for Background Support
       if ('Notification' in window && Notification.permission === 'granted') {
           new Notification('اقترب وقت الصلاة', {
               body: `متبقي 10 دقائق على صلاة ${prayerName}`,
